@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>月夜花河</title>
+<meta name="claude:search" content="一个可以实时探索的三维月夜河道：从心形岩洞的月窗出发，沿水面漂过峡谷、莲池和倒影洞，抵达月下的湖。巨大的石蒜、莲花和荷叶随风摆动，水面有实时倒影和涟漪。用键盘、拖动或触屏移动，也可以自动漂流。A walkable three.js moonlit river scene with giant spider lilies, lotus and reflections.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#04060f;color:#e9ecfb;font:16px/1.6 "Noto Serif SC","Songti SC","STSong",serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#04060f;transition:opacity 1.6s;z-index:5;text-align:center;padding:24px}
+#load h1{font-size:40px;line-height:1.1;font-weight:600;margin:0}
+#load p{margin:0;color:#b9c3ea}
+#bar{width:200px;height:2px;background:#28335f}
+#bar i{display:block;height:100%;width:0;background:#f4b7a6}
+#load.done{opacity:0;pointer-events:none}
+#place{position:fixed;left:50%;top:14%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.4s;text-shadow:0 1px 14px #04060f,0 0 3px #04060f;width:min(90vw,560px)}
+#place.on{opacity:1}
+#place b{display:block;font-size:32px;line-height:1.25;font-weight:600}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;transition:opacity .6s}
+#ui.idle{opacity:.5}#ui:hover,#ui:focus-within{opacity:1}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;color:#e9ecfb;background:rgba(10,16,42,.62);border:1px solid rgba(150,170,230,.32);border-radius:22px;cursor:pointer}
+button:hover{background:rgba(38,54,110,.75)}
+button:focus-visible{outline:2px solid #f4b7a6;outline-offset:2px}
+button[aria-pressed=true]{background:#f0c3b6;color:#1a1530;border-color:#f0c3b6}
+#hint{position:fixed;left:0;right:0;bottom:74px;text-align:center;font-size:15px;pointer-events:none;color:#dfe5ff;text-shadow:0 0 8px #04060f,0 0 3px #04060f;transition:opacity 1.2s;padding:0 16px}
+#stick{position:fixed;width:110px;height:110px;margin:-55px;border-radius:50%;border:1px solid rgba(200,212,255,.4);pointer-events:none;display:none}
+#stick i{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(240,195,182,.65)}
+@media(max-width:560px){#ui{gap:6px;padding:10px 8px}button{padding:0 11px;font-size:14px}#hint{bottom:118px}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="月夜花河三维场景"></canvas>
+<div id="place" aria-live="polite"><b></b><span></span></div>
+<div id="hint"></div>
+<div id="stick"><i></i></div>
+<div id="ui">
+  <button id="drift" aria-pressed="false">随波漂流</button>
+  <button data-go="0">月窗洞</button><button data-go="1">石峡</button><button data-go="2">莲池</button><button data-go="3">倒影洞</button><button data-go="4">镜月湖</button>
+  <button id="snd" aria-pressed="false">水声</button>
+</div>
+<div id="load"><h1>月夜花河</h1><p id="msg">正在点亮月光</p><div id="bar"><i></i></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
